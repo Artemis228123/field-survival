@@ -1,0 +1,218 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:field-survival:contracts:1",
+  "$ref": "#/$defs/report",
+  "$defs": {
+    "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "hex": { "type": "string", "pattern": "^(?:[0-9a-f]{2})*$" },
+    "base64": {
+      "type": "string",
+      "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$"
+    },
+    "descriptor": {
+      "allOf": [{ "$ref": "#/$defs/base64" }],
+      "minLength": 4,
+      "maxLength": 2796204
+    },
+    "request": {
+      "type": "object", "additionalProperties": false,
+      "required": ["descriptors", "root", "capture"],
+      "properties": {
+        "descriptors": {
+          "type": "array", "minItems": 3, "maxItems": 3,
+          "items": { "$ref": "#/$defs/descriptor" }
+        },
+        "root": { "type": "string", "maxLength": 512, "pattern": "^\\.?[A-Za-z_][A-Za-z_0-9]*(?:\\.[A-Za-z_][A-Za-z_0-9]*)*$" },
+        "capture": { "allOf": [{ "$ref": "#/$defs/base64" }], "maxLength": 1398104 }
+      }
+    },
+    "span": {
+      "type": "array", "minItems": 2, "maxItems": 2,
+      "items": { "type": "integer", "minimum": 0 }
+    },
+    "path": {
+      "type": "array", "minItems": 1, "maxItems": 65,
+      "items": { "type": "integer", "minimum": 1, "maximum": 536870911 }
+    },
+    "indices": {
+      "type": "array", "minItems": 1, "maxItems": 65,
+      "items": { "type": ["integer", "null"], "minimum": 0 }
+    },
+    "stage": { "enum": ["capture", "relay-decode", "relay-binary", "json-projection", "json-parse", "gateway-binary", "reader-decode"] },
+    "diagnostic": {
+      "type": "object", "additionalProperties": false,
+      "required": ["code", "stage", "message"],
+      "properties": {
+        "code": { "enum": [
+          "INVALID_DESCRIPTOR", "UNRESOLVED_SYMBOL", "UNSUPPORTED_DESCRIPTOR", "LIMIT_EXCEEDED",
+          "INVALID_TAG", "UNSUPPORTED_WIRE_TYPE", "TRUNCATED_VARINT", "VARINT_OVERFLOW",
+          "TRUNCATED_LENGTH", "TRUNCATED_FIXED", "INVALID_UTF8", "WIRE_TYPE_MISMATCH",
+          "UNSUPPORTED_VALUE", "UNSUPPORTED_JSON", "INCOMPATIBLE_TYPE", "INVALID_REQUEST", "INTERNAL_ERROR"
+        ] },
+        "stage": { "enum": ["request", "descriptors", "wire", "capture", "relay-decode", "relay-binary", "json-projection", "json-parse", "gateway-binary", "reader-decode", "trace", "compare", "report"] },
+        "message": { "type": "string", "minLength": 1 },
+        "offset": { "type": "integer", "minimum": 0 },
+        "schemaRole": { "enum": ["writer", "relay", "reader"] },
+        "descriptorPath": { "type": "string", "minLength": 1 }
+      }
+    },
+    "diagnosticEnvelope": {
+      "type": "object", "additionalProperties": false, "required": ["diagnostics"],
+      "properties": { "diagnostics": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/diagnostic" } } }
+    },
+    "occurrence": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "path", "recordSpan", "valueSpan"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" }, "path": { "$ref": "#/$defs/path" },
+        "element": { "type": "integer", "minimum": 0 },
+        "indices": { "$ref": "#/$defs/indices" },
+        "recordSpan": { "$ref": "#/$defs/span" }, "valueSpan": { "$ref": "#/$defs/span" }
+      }
+    },
+    "locus": {
+      "oneOf": [
+        {
+          "type": "object", "additionalProperties": false, "required": ["space", "span"],
+          "properties": { "space": { "enum": ["capture", "binary"] }, "span": { "$ref": "#/$defs/span" } }
+        },
+        {
+          "type": "object", "additionalProperties": false, "required": ["space", "pointer"],
+          "properties": { "space": { "const": "json" }, "pointer": { "type": "string", "pattern": "^(?:/(?:[^~/]|~[01])*)*$" } }
+        }
+      ]
+    },
+    "ids": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/id" } },
+    "value": {
+      "$comment": "The 64-bit patterns compare equal-length decimal strings digit by digit against the inclusive protobuf limits.",
+      "type": "object", "additionalProperties": false, "required": ["kind", "data"],
+      "properties": { "kind": { "type": "string" }, "data": {} },
+      "oneOf": [
+        {
+          "properties": {
+            "kind": { "enum": ["int64", "sint64", "sfixed64"] },
+            "data": { "type": "string", "pattern": "^(?:0|-?(?:[1-9][0-9]{0,17}|(?:[1-8][0-9]{18}|9(?:[0-1][0-9]{17}|2(?:[0-1][0-9]{16}|2(?:[0-2][0-9]{15}|3(?:[0-2][0-9]{14}|3(?:[0-6][0-9]{13}|7(?:[0-1][0-9]{12}|20(?:[0-2][0-9]{10}|3(?:[0-5][0-9]{9}|6(?:[0-7][0-9]{8}|8(?:[0-4][0-9]{7}|5(?:[0-3][0-9]{6}|4(?:[0-6][0-9]{5}|7(?:[0-6][0-9]{4}|7(?:[0-4][0-9]{3}|5(?:[0-7][0-9]{2}|80[0-7])))))))))))))))))|-9223372036854775808)(?![\\s\\S])" }
+          }
+        },
+        {
+          "properties": {
+            "kind": { "enum": ["uint64", "fixed64"] },
+            "data": { "type": "string", "pattern": "^(?:0|[1-9][0-9]{0,18}|1(?:[0-7][0-9]{18}|8(?:[0-3][0-9]{17}|4(?:[0-3][0-9]{16}|4(?:[0-5][0-9]{15}|6(?:[0-6][0-9]{14}|7(?:[0-3][0-9]{13}|4(?:[0-3][0-9]{12}|40(?:[0-6][0-9]{10}|7(?:[0-2][0-9]{9}|3(?:[0-6][0-9]{8}|70(?:[0-8][0-9]{6}|9(?:[0-4][0-9]{5}|5(?:[0-4][0-9]{4}|5(?:0[0-9]{3}|1(?:[0-5][0-9]{2}|6(?:0[0-9]{1}|1[0-5])))))))))))))))))(?![\\s\\S])" }
+          }
+        },
+        { "properties": { "kind": { "enum": ["int32", "sint32", "sfixed32"] }, "data": { "type": "integer", "minimum": -2147483648, "maximum": 2147483647 } } },
+        { "properties": { "kind": { "enum": ["uint32", "fixed32"] }, "data": { "type": "integer", "minimum": 0, "maximum": 4294967295 } } },
+        { "properties": { "kind": { "enum": ["double", "float"] }, "data": { "type": "number" } } },
+        { "properties": { "kind": { "const": "bool" }, "data": { "type": "boolean" } } },
+        { "properties": { "kind": { "const": "string" }, "data": { "type": "string" } } },
+        { "properties": { "kind": { "const": "bytes" }, "data": { "$ref": "#/$defs/base64" } } }
+      ]
+    },
+    "event": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "route", "stage", "path", "parentEventIds", "occurrenceIds", "state"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" }, "route": { "enum": ["binary", "gateway"] },
+        "stage": { "$ref": "#/$defs/stage" }, "path": { "$ref": "#/$defs/path" },
+        "element": { "type": "integer", "minimum": 0 },
+        "indices": { "$ref": "#/$defs/indices" },
+        "parentEventIds": { "$ref": "#/$defs/ids" },
+        "occurrenceIds": { "$ref": "#/$defs/ids", "minItems": 1 },
+        "state": { "enum": ["known", "unknown", "absent", "indeterminate"] },
+        "present": { "type": ["boolean", "null"] },
+        "locus": { "$ref": "#/$defs/locus" }, "value": { "$ref": "#/$defs/value" },
+        "rawHex": { "$ref": "#/$defs/hex" }
+      }
+    },
+    "trace": {
+      "type": "object", "additionalProperties": false,
+      "required": ["occurrences", "events", "diagnostics"],
+      "properties": {
+        "occurrences": { "type": "array", "maxItems": 100000, "items": { "$ref": "#/$defs/occurrence" } },
+        "events": { "type": "array", "maxItems": 1000000, "items": { "$ref": "#/$defs/event" } },
+        "diagnostics": { "type": "array", "items": { "$ref": "#/$defs/diagnostic" } }
+      }
+    },
+    "output": {
+      "type": "object", "additionalProperties": false, "required": ["status"],
+      "properties": {
+        "status": { "enum": ["complete", "indeterminate"] },
+        "captureHex": { "$ref": "#/$defs/hex" }, "json": { "type": "object" }
+      },
+      "if": { "properties": { "status": { "const": "complete" } } },
+      "then": { "required": ["captureHex"] }
+    },
+    "outputs": {
+      "type": "object", "additionalProperties": false, "required": ["binary", "gateway"],
+      "properties": { "binary": { "$ref": "#/$defs/output" }, "gateway": { "$ref": "#/$defs/output" } }
+    },
+    "stageStream": {
+      "type": "object", "additionalProperties": false,
+      "required": ["occurrences", "events", "diagnostics", "routes"],
+      "properties": {
+        "occurrences": { "$ref": "#/$defs/trace/properties/occurrences" },
+        "events": { "$ref": "#/$defs/trace/properties/events" },
+        "diagnostics": { "$ref": "#/$defs/trace/properties/diagnostics" },
+        "routes": { "$ref": "#/$defs/outputs" }
+      }
+    },
+    "outcome": {
+      "type": "object", "additionalProperties": false,
+      "required": ["present", "eventIds", "firstChange"],
+      "properties": {
+        "present": { "type": ["boolean", "null"] },
+        "value": { "$ref": "#/$defs/value" },
+        "eventIds": { "$ref": "#/$defs/ids", "minItems": 1 },
+        "firstLoss": { "$ref": "#/$defs/stage" },
+        "firstChange": { "anyOf": [{ "$ref": "#/$defs/stage" }, { "type": "null" }] }
+      }
+    },
+    "finding": {
+      "type": "object", "additionalProperties": false,
+      "required": ["path", "occurrenceIds", "binary", "gateway"],
+      "properties": {
+        "path": { "$ref": "#/$defs/path" }, "element": { "type": "integer", "minimum": 0 },
+        "indices": { "$ref": "#/$defs/indices" },
+        "fieldNames": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "occurrenceIds": { "$ref": "#/$defs/ids", "minItems": 1 },
+        "binary": { "$ref": "#/$defs/outcome" }, "gateway": { "$ref": "#/$defs/outcome" }
+      }
+    },
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "inputEvidence": {
+      "type": "object", "additionalProperties": false,
+      "required": ["captureHex", "captureSha256", "descriptorSha256"],
+      "properties": {
+        "captureHex": { "$ref": "#/$defs/hex" },
+        "captureSha256": { "$ref": "#/$defs/sha256" },
+        "descriptorSha256": {
+          "type": "object", "additionalProperties": false,
+          "required": ["writer", "relay", "reader"],
+          "properties": {
+            "writer": { "$ref": "#/$defs/sha256" },
+            "relay": { "$ref": "#/$defs/sha256" },
+            "reader": { "$ref": "#/$defs/sha256" }
+          }
+        }
+      }
+    },
+    "report": {
+      "type": "object", "additionalProperties": false,
+      "required": ["reportVersion", "root", "verdict", "input", "routeStages", "routes", "trace", "findings", "diagnostics"],
+      "properties": {
+        "reportVersion": { "const": 1 }, "root": { "type": "string", "minLength": 1 },
+        "verdict": { "enum": ["clean", "different", "indeterminate"] },
+        "input": { "$ref": "#/$defs/inputEvidence" },
+        "routeStages": {
+          "const": {
+            "binary": ["capture", "relay-decode", "relay-binary", "reader-decode"],
+            "gateway": ["capture", "relay-decode", "json-projection", "json-parse", "gateway-binary", "reader-decode"]
+          }
+        },
+        "routes": { "$ref": "#/$defs/outputs" }, "trace": { "$ref": "#/$defs/trace" },
+        "findings": { "type": "array", "items": { "$ref": "#/$defs/finding" } },
+        "diagnostics": { "type": "array", "items": { "$ref": "#/$defs/diagnostic" } }
+      }
+    }
+  }
+}

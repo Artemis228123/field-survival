@@ -1,0 +1,12 @@
+syntax = "proto3";
+package foundation;
+import "delivery.proto";
+message Shipment {
+  uint64 shipment_id = 1;
+  Delivery delivery = 2;
+  repeated sint32 checkpoints = 3;
+  repeated fixed64 unpacked = 4 [packed = false];
+}
+message Unreachable {
+  map<string, int32> unsupported = 1;
+}

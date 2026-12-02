@@ -1,0 +1,8 @@
+syntax = "proto3";
+package foundation;
+message Delivery {
+  message Details {
+    optional string handoff_code = 7 [json_name = "handoffCodeOverride"];
+  }
+  Details details = 1;
+}

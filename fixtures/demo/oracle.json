@@ -1,0 +1,127 @@
+{
+  "runtime": "google.protobuf 6.33.0",
+  "compiler": "libprotoc 31.1",
+  "descriptorSha256": {
+    "writer": "5938bf6eb6fce83b1d686ac859bf245d9a7696f6cb01702bf3d97163c0099095",
+    "relay": "f968a0afc36ec39072c42b7e9b56d2b1cfa32a873c7008fd8f37b5625c89781b",
+    "reader": "6dab5e641aa50d67c352a93ca8b956fc102e278ecb7865ad79288420dce74122"
+  },
+  "captures": {
+    "capture.bin": {
+      "sha256": "040bda2675d94d15254ac90febed6dd5ecd94fc408146a9f5ae4216b300dc8be",
+      "relayProjection": {
+        "shipmentId": "150",
+        "delivery": {
+          "station": "DEN",
+          "signedFor": false
+        },
+        "routeCheckpoints": [
+          1,
+          127,
+          128
+        ]
+      },
+      "binaryHex": "089601120f0a0344454e10003a0652422d3438321a04017f8001",
+      "gatewayHex": "08960112070a0344454e10001a04017f8001",
+      "binaryReader": {
+        "json": {
+          "shipmentId": "150",
+          "delivery": {
+            "station": "DEN",
+            "signedFor": false,
+            "handoffCode": "RB-482"
+          },
+          "routeCheckpoints": [
+            1,
+            127,
+            128
+          ]
+        },
+        "presence": {
+          "delivery": true,
+          "signed_for": true,
+          "handoff_code": true,
+          "receiving_dock": false
+        }
+      },
+      "gatewayReader": {
+        "json": {
+          "shipmentId": "150",
+          "delivery": {
+            "station": "DEN",
+            "signedFor": false
+          },
+          "routeCheckpoints": [
+            1,
+            127,
+            128
+          ]
+        },
+        "presence": {
+          "delivery": true,
+          "signed_for": true,
+          "handoff_code": false,
+          "receiving_dock": false
+        }
+      }
+    },
+    "merge.bin": {
+      "sha256": "f9e22ddbd143cf43b3fe8c134c31dfe172117f6d09fe38d208ff3f2e71af26b9",
+      "relayProjection": {
+        "shipmentId": "150",
+        "delivery": {
+          "station": "DEN",
+          "signedFor": false
+        },
+        "routeCheckpoints": [
+          1,
+          127,
+          128
+        ]
+      },
+      "binaryHex": "089601120f0a0344454e10003a0652422d3438321a04017f8001a00109",
+      "gatewayHex": "08960112070a0344454e10001a04017f8001",
+      "binaryReader": {
+        "json": {
+          "shipmentId": "150",
+          "delivery": {
+            "station": "DEN",
+            "signedFor": false,
+            "handoffCode": "RB-482"
+          },
+          "routeCheckpoints": [
+            1,
+            127,
+            128
+          ]
+        },
+        "presence": {
+          "delivery": true,
+          "signed_for": true,
+          "handoff_code": true,
+          "receiving_dock": false
+        }
+      },
+      "gatewayReader": {
+        "json": {
+          "shipmentId": "150",
+          "delivery": {
+            "station": "DEN",
+            "signedFor": false
+          },
+          "routeCheckpoints": [
+            1,
+            127,
+            128
+          ]
+        },
+        "presence": {
+          "delivery": true,
+          "signed_for": true,
+          "handoff_code": false,
+          "receiving_dock": false
+        }
+      }
+    }
+  }
+}

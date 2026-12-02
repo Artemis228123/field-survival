@@ -1,0 +1,176 @@
+{
+  "browser": "Floorp",
+  "browserVersion": "160.0.1",
+  "measurements": [
+    {
+      "theme": "light",
+      "viewport": [
+        1440,
+        900
+      ],
+      "documentWidth": 1440,
+      "matrixWidth": 1021,
+      "matrixScrollWidth": 1021,
+      "selectedVisible": true,
+      "svgTextOutside": [],
+      "overflowingPanels": [],
+      "contrast": {
+        "ink/paper": 13.33,
+        "ink/surface": 14.55,
+        "muted/paper": 5.81,
+        "muted/surface": 6.34,
+        "muted/inset": 5.63,
+        "ink/stripe": 14.03,
+        "on-accent/accent": 9.39,
+        "known-ink/known-bg": 7.97,
+        "unknown-ink/unknown-bg": 7.31,
+        "loss-ink/loss-bg": 6.27,
+        "absent-ink/absent-bg": 5.65,
+        "loss-ink/inset": 6.75,
+        "focus/surface": 5.96,
+        "focus/loss-bg": 4.91,
+        "line/surface": 1.55
+      },
+      "selectedLossMs": 130,
+      "tabOrder": [
+        "A",
+        "demo",
+        "theme",
+        "binary",
+        "gateway",
+        "search",
+        "losses",
+        "scope",
+        "2.7, JSON projection, First loss"
+      ]
+    },
+    {
+      "theme": "dark",
+      "viewport": [
+        1440,
+        900
+      ],
+      "documentWidth": 1440,
+      "matrixWidth": 1021,
+      "matrixScrollWidth": 1021,
+      "selectedVisible": true,
+      "svgTextOutside": [],
+      "overflowingPanels": [],
+      "contrast": {
+        "ink/paper": 14.84,
+        "ink/surface": 13.11,
+        "muted/paper": 9.27,
+        "muted/surface": 8.19,
+        "muted/inset": 8.92,
+        "ink/stripe": 12.31,
+        "on-accent/accent": 9.23,
+        "known-ink/known-bg": 7.83,
+        "unknown-ink/unknown-bg": 7.59,
+        "loss-ink/loss-bg": 7.81,
+        "absent-ink/absent-bg": 7.37,
+        "loss-ink/inset": 11.8,
+        "focus/surface": 8.57,
+        "focus/loss-bg": 6.18,
+        "line/surface": 2.16
+      },
+      "selectedLossMs": 80,
+      "tabOrder": [
+        "A",
+        "demo",
+        "theme",
+        "binary",
+        "gateway",
+        "search",
+        "losses",
+        "scope",
+        "2.7, JSON projection, First loss"
+      ]
+    },
+    {
+      "theme": "light",
+      "viewport": [
+        390,
+        844
+      ],
+      "documentWidth": 390,
+      "matrixWidth": 365,
+      "matrixScrollWidth": 753,
+      "selectedVisible": false,
+      "svgTextOutside": [],
+      "overflowingPanels": [],
+      "contrast": {
+        "ink/paper": 13.33,
+        "ink/surface": 14.55,
+        "muted/paper": 5.81,
+        "muted/surface": 6.34,
+        "muted/inset": 5.63,
+        "ink/stripe": 14.03,
+        "on-accent/accent": 9.39,
+        "known-ink/known-bg": 7.97,
+        "unknown-ink/unknown-bg": 7.31,
+        "loss-ink/loss-bg": 6.27,
+        "absent-ink/absent-bg": 5.65,
+        "loss-ink/inset": 6.75,
+        "focus/surface": 5.96,
+        "focus/loss-bg": 4.91,
+        "line/surface": 1.55
+      },
+      "selectedLossMs": 79,
+      "tabOrder": [
+        "A",
+        "demo",
+        "theme",
+        "binary",
+        "gateway",
+        "search",
+        "losses",
+        "scope",
+        "matrix",
+        "2.7, JSON projection, First loss"
+      ]
+    },
+    {
+      "theme": "dark",
+      "viewport": [
+        390,
+        844
+      ],
+      "documentWidth": 390,
+      "matrixWidth": 365,
+      "matrixScrollWidth": 753,
+      "selectedVisible": false,
+      "svgTextOutside": [],
+      "overflowingPanels": [],
+      "contrast": {
+        "ink/paper": 14.84,
+        "ink/surface": 13.11,
+        "muted/paper": 9.27,
+        "muted/surface": 8.19,
+        "muted/inset": 8.92,
+        "ink/stripe": 12.31,
+        "on-accent/accent": 9.23,
+        "known-ink/known-bg": 7.83,
+        "unknown-ink/unknown-bg": 7.59,
+        "loss-ink/loss-bg": 7.81,
+        "absent-ink/absent-bg": 7.37,
+        "loss-ink/inset": 11.8,
+        "focus/surface": 8.57,
+        "focus/loss-bg": 6.18,
+        "line/surface": 2.16
+      },
+      "selectedLossMs": 67,
+      "tabOrder": [
+        "A",
+        "demo",
+        "theme",
+        "binary",
+        "gateway",
+        "search",
+        "losses",
+        "scope",
+        "matrix",
+        "2.7, JSON projection, First loss"
+      ]
+    }
+  ]
+}

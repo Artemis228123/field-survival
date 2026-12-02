@@ -1,0 +1,16 @@
+syntax = "proto3";
+
+package rollout;
+
+message Shipment {
+  uint64 shipment_id = 1;
+  Delivery delivery = 2;
+  repeated uint32 route_checkpoints = 3 [packed = true];
+}
+
+message Delivery {
+  string station = 1;
+  optional bool signed_for = 2;
+  optional string handoff_code = 7;
+  optional string receiving_dock = 8;
+}

@@ -1,0 +1,91 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Field Survival — Evidence workbench</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./workbench.mjs"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="page-width masthead-inner">
+      <a class="identity" href="./"><span class="brand-mark" aria-hidden="true"></span>Field Survival</a>
+      <div class="masthead-actions">
+        <button id="demo" type="button">Load demo</button>
+        <button id="theme" type="button" aria-pressed="false">Dark mode</button>
+      </div>
+    </div>
+  </header>
+  <main class="page-width">
+    <header class="intro">
+      <div>
+        <p class="eyebrow">Protobuf replay / Evidence workbench</p>
+        <h1>Follow the field.</h1>
+        <p class="lede">Trace captured Protobuf fields through a binary relay and a ProtoJSON gateway.</p>
+      </div>
+      <div class="report-summary" id="summary" role="status">
+        <p class="eyebrow">Comparison</p>
+        <strong id="verdict">Loading demo…</strong>
+        <code id="report-root"></code>
+      </div>
+    </header>
+
+    <div class="workbench">
+      <section class="panel matrix-panel" aria-labelledby="matrix-heading">
+        <div class="panel-heading">
+          <div>
+            <h2 id="matrix-heading">Stage matrix</h2>
+            <p id="matrix-count">Captured field occurrences</p>
+          </div>
+          <div class="route-control" role="group" aria-label="Forwarding route">
+            <button type="button" data-route="binary" aria-pressed="false">Binary</button>
+            <button type="button" data-route="gateway" aria-pressed="true">ProtoJSON</button>
+          </div>
+        </div>
+        <div class="toolbar">
+          <label class="search"><span class="sr-only">Search fields</span><input type="search" id="search" placeholder="Search field paths"></label>
+          <label class="checkbox"><input type="checkbox" id="losses"> Losses only</label>
+          <label class="scope"><span class="sr-only">Zoom into a nested path</span><select id="scope"><option value="">All paths</option></select></label>
+        </div>
+        <div id="matrix" class="matrix-scroll"></div>
+        <div class="matrix-footer">
+          <div class="legend" aria-label="Cell states">
+            <span class="known">Known</span><span class="unknown">Opaque</span><span class="loss">First loss</span><span class="absent">Absent</span>
+          </div>
+          <span class="key-hint">Arrow keys to explore</span><span class="swipe-hint">Swipe to see more stages</span>
+        </div>
+      </section>
+      <aside class="panel inspector" aria-labelledby="inspector-heading">
+        <div class="panel-heading">
+          <div><p class="eyebrow">Capture evidence</p><h2 id="inspector-heading">Byte inspector</h2></div>
+        </div>
+        <div id="evidence" class="evidence" aria-live="polite">Select a stage cell to inspect its bytes.</div>
+      </aside>
+    </div>
+    <section class="panel sandbox" aria-labelledby="sandbox-heading">
+      <div class="panel-heading">
+        <div><h2 id="sandbox-heading">Try Your Own Input</h2><p>Drop compiled FileDescriptorSet binaries and a raw Protobuf capture.</p></div>
+        <span class="live-label">Live replay</span>
+      </div>
+      <form id="sandbox">
+        <div class="descriptors">
+          <label class="drop">Writer descriptor<span data-filename="writer">Drop or choose .pb</span><input name="writer" type="file"></label>
+          <label class="drop">Relay descriptor<span data-filename="relay">Drop or choose .pb</span><input name="relay" type="file"></label>
+          <label class="drop">Reader descriptor<span data-filename="reader">Drop or choose .pb</span><input name="reader" type="file"></label>
+        </div>
+        <div class="capture-inputs">
+          <label class="root-input">Root message<input name="root" placeholder="foundation.Shipment" maxlength="512" spellcheck="false"></label>
+          <div class="capture-file">
+            <label class="drop">Capture file<span data-filename="capture">Drop or choose capture</span><input name="capture" type="file"></label>
+            <button type="button" id="clear-capture" hidden>Clear file</button>
+          </div>
+          <label class="hex-input">Or paste hex<textarea name="hex" placeholder="08 2a 12 03 …" spellcheck="false"></textarea></label>
+        </div>
+        <p id="input-status" role="status">Add three descriptor sets to begin.</p>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,41 @@
+{
+  "name": "field-survival",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Trace which Protocol Buffers fields survive forwarding across mismatched writer, relay, and reader schemas over binary Protobuf vs. ProtoJSON gateways.",
+  "license": "MIT",
+  "homepage": "https://github.com/Artemis228123/field-survival#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Artemis228123/field-survival.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Artemis228123/field-survival/issues"
+  },
+  "keywords": [
+    "protobuf",
+    "protojson",
+    "wire-format",
+    "schema-evolution",
+    "compatibility"
+  ],
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "bin": {
+    "field-survival": "./cli.mjs"
+  },
+  "files": [
+    "cli.mjs",
+    "bin/",
+    "src/",
+    "contracts/",
+    "fixtures/",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test \"tests/**/*.test.mjs\"",
+    "benchmark": "node --permission --allow-fs-read=. benchmark.mjs"
+  }
+}

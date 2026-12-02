@@ -1,0 +1,16 @@
+syntax = "proto3";
+package foundation;
+import "public.proto";
+message Transit {
+  Delivery delivery = 1;
+}
+message Recursive {
+  Recursive next = 1;
+}
+message Alternatives {
+  enum State { UNKNOWN = 0; }
+  oneof choice {
+    string code = 1;
+    State state = 2;
+  }
+}

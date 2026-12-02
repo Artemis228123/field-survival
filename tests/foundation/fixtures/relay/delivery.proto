@@ -1,0 +1,6 @@
+syntax = "proto3";
+package foundation;
+message Delivery {
+  message Details {}
+  Details details = 1;
+}
