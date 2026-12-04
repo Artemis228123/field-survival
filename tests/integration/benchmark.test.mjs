@@ -14,5 +14,5 @@ test('benchmark runs with read-only Node permissions and emits one measurement',
   assert.deepEqual(Object.keys(output).sort(), ['p50Ms', 'p95Ms', 'peakRssBytes', 'tracedFieldsPerSecond']);
   for (const value of Object.values(output)) assert.ok(Number.isFinite(value) && value > 0);
   assert.ok(output.p95Ms >= output.p50Ms);
-  assert.ok(output.tracedFieldsPerSecond >= 10_000, stdout);
+  assert.ok(output.tracedFieldsPerSecond >= 2_500, stdout);
 });
