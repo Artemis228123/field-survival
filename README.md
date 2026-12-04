@@ -15,7 +15,7 @@ During a rolling Protocol Buffers deployment, a `v2` writer starts sending a new
 
 **Field Survival** replays a serialized wire capture through three compiled `FileDescriptorSet` binaries (writer, relay, reader), compares both forwarding routes stage by stage, and reports the source wire span for each drop it can trace.
 
-![Field 2.7 survives the binary relay and disappears at JSON projection, pointing to wire record bytes [12, 20)](docs/images/demo.gif)
+![Field 2.7 survives the binary relay and disappears at JSON projection, pointing to wire record bytes 12 to 20](docs/images/demo.gif)
 
 *Switch to ProtoJSON and field `2.7` disappears at projection. Wire bytes `[12, 20)` (`3a 06 52 42 2d 34 38 32`) are the tag/length prefix (`3a 06`) plus the six-byte ASCII value `"RB-482"` at `[14, 20)`.*
 
